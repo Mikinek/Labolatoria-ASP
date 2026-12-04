@@ -7,10 +7,14 @@ public class Program
         var builder = WebApplication.CreateBuilder(args);
 
         // Add services to the container.
-        builder.Services.AddControllersWithViews();
+        builder.Services.AddControllersWithViews(o => o.Filters.Add<Labolatorium_ASP.Filters.GlobalExceptionFilter>());
         builder.Services.AddSingleton<Labolatorium_ASP.Middleware.RequestStats>();
+        builder.Services.AddScoped<Labolatorium_ASP.Filters.LogActionFilter>();
+        
+        
         var app = builder.Build();
         app.UseMiddleware<Labolatorium_ASP.Middleware.RequestTimingMiddleware>();
+        
         // Configure the HTTP request pipeline.
         if (!app.Environment.IsDevelopment())
         {
@@ -18,7 +22,9 @@ public class Program
             // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
             app.UseHsts();
         }
-
+        
+        app.UseStatusCodePagesWithReExecute("/Home/HttpStatus", "?code={0}");
+        
         app.UseHttpsRedirection();
         app.UseRouting();
 

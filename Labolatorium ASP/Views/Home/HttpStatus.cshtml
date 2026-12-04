@@ -1,0 +1,19 @@
+@{
+    int code = ViewBag.Code ?? 500;
+    ViewData["Title"] = $"Błąd {code}";
+
+    string description = code switch
+    {
+        404 => "Nie znaleziono żądanej strony lub zasobu (404 Not Found).",
+        403 => "Brak uprawnień do wyświetlenia tego zasobu (403 Forbidden).",
+        500 => "Wystąpił wewnętrzny błąd serwera (500 Internal Server Error).",
+        _ => $"Serwer zwrócił odpowiedź o statusie HTTP {code}."
+    };
+}
+
+<div class="alert alert-warning mt-4" role="alert">
+    <h2 class="alert-heading">Błąd HTTP @code</h2>
+    <p>@description</p>
+    <hr />
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Wróć na stronę główną</a>
+</div>
