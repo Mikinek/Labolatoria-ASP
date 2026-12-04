@@ -1,4 +1,4 @@
-Zadanie A1.
+# Zadanie A1.
 Opisz w 1-2 zdaniach rolę każdego elementu:
 
 1.Program.cs - Główny plik startowy projektu, w którym uruchamia się aplikacja. Tutaj rejestruje się potrzebne usługi i ustawia zachowania aplikacji np.
@@ -18,7 +18,7 @@ a kontrolerem.
 
 7.Properties/lunchSettings.json - Lokalne ustawienia uruchamiania projektu w środowisku programistycznym. Określa, na jakich portach (HTTP/HTTPS) ma odpalić się aplikacja podczas testowania na twoim komputerze.
 
-Część B. Podgląd HTTP w przeglądarce
+# Część B. Podgląd HTTP w przeglądarce
 
 1. Metoda żądania - Get
 2. Kod statusu odpowiedzi - 200 Ok
@@ -27,7 +27,7 @@ Część B. Podgląd HTTP w przeglądarce
 5. Ile żądań wykonała strona łącznie i dlaczego więcej niż jedno? - Strona wykonała łącznie 9 żądań ponieważ zczytała Localhost, bootstrap.min.css, site.css?v=j6fhJSuuyLpOSLuPJU0TsDV0iNjor5S3rDnvxJrt4bg, Labolatorium_ASP.style.css , jquery.min.js, bootstrap.bundle.min.js, site.js?v=hRQyftXiu1lLX2P9Ly9xa4gHJgLeR1uGN5qegUobtGo, data:image oraz favicon.ico. Można zobaczyć ilość żądań w lewym dolnym rogu devtoolsa.
 6. Wejdź na nieistniejący adres /abc - jaki kod statusu widzisz? - 404 Not Found
 
-Pytania Kontrolne:
+# Pytania Kontrolne:
 1. Czym różnią się metody GET i POST z punktu widzenia idempotentności i miejsca przekazywania danych?
    odpowiedź:
    GET jest idempotentny (oraz bezpieczny) – wykonanie tego samego zapytania raz czy dziesięć razy zwraca ten sam wynik i nie zmienia stanu danych na serwerze (służy tylko do odczytu)
