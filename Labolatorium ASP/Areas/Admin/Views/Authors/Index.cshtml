@@ -1,0 +1,21 @@
+@model List<string>
+@{
+    ViewData["Title"] = "Autorzy";
+}
+<h2>Lista autorów</h2>
+
+<form asp-area="Admin" asp-controller="Authors" asp-action="Create" method="post" class="row g-2 mb-4">
+    <div class="col-auto">
+        <input type="text" name="name" class="form-control" placeholder="Imię i nazwisko autora" required />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Dodaj autora</button>
+    </div>
+</form>
+
+<ul class="list-group">
+    @foreach (var author in Model)
+    {
+        <li class="list-group-item">@author</li>
+    }
+</ul>
