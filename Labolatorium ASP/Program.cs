@@ -8,9 +8,9 @@ public class Program
 
         // Add services to the container.
         builder.Services.AddControllersWithViews();
-
+        builder.Services.AddSingleton<Labolatorium_ASP.Middleware.RequestStats>();
         var app = builder.Build();
-
+        app.UseMiddleware<Labolatorium_ASP.Middleware.RequestTimingMiddleware>();
         // Configure the HTTP request pipeline.
         if (!app.Environment.IsDevelopment())
         {
