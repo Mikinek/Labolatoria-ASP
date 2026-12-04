@@ -25,6 +25,7 @@ public class Program
         app.UseAuthorization();
 
         app.MapStaticAssets();
+        app.MapControllerRoute("admin-area", "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}");
         app.MapControllerRoute("books-by-year", "books/year/{year:int:min(1450)}",
             new { controller = "Book", action = "ByYear" });                    // ograniczenie int + min
         app.MapControllerRoute("books-by-isbn", "books/isbn/{isbn:regex(^\\d{{13}}$)}",
@@ -33,7 +34,7 @@ public class Program
             new { controller = "Home", action = "Docs" });                      // catch-all
         app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}")   // segmenty opcjonalne
             .WithStaticAssets();
-
+        
         app.Run();
     }
 }
