@@ -31,8 +31,8 @@ public class Program
             new { controller = "Book", action = "ByIsbn" });                    // regex: dokładnie 13 cyfr
         app.MapControllerRoute("docs", "docs/{*path}",
             new { controller = "Home", action = "Docs" });                      // catch-all
-        app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");   // segmenty opcjonalne
-        app.MapStaticAssets();
+        app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}")   // segmenty opcjonalne
+            .WithStaticAssets();
 
         app.Run();
     }
