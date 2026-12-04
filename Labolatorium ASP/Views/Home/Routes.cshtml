@@ -1,0 +1,30 @@
+@model IEnumerable<RouteInfo>
+@{
+    ViewData["Title"] = "Tabela tras";
+}
+
+<h2>Zarejestrowane trasy</h2>
+
+<table class="table table-striped table-bordered">
+    <thead>
+    <tr>
+        <th>Pattern</th>
+        <th>Area</th>
+        <th>Controller</th>
+        <th>Action</th>
+        <th>Methods</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td><code>@r.Pattern</code></td>
+            <td>@(r.Area ?? "-")</td>
+            <td>@r.Controller</td>
+            <td>@r.Action</td>
+            <td>@(string.IsNullOrEmpty(r.Methods) ? "ANY" : r.Methods)</td>
+        </tr>
+    }
+    </tbody>
+</table>
